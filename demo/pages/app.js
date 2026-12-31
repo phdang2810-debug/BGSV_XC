@@ -1,5 +1,10 @@
-import { validSelection } from '../web/projects.js';
-// The relative imports below resolve in the published directory assembled by demo/build.js.
+import { validSelection } from '../../src/web/projects.js';
+import { createChain } from '../../src/server/chain.js';
+import { createGithub } from '../../src/server/github.js';
+import { createJira } from '../../src/server/jira.js';
+import { URLS, answer, recording, describeLink, renderJenkinsLink } from './services.js';
+import sample from '../../config/config.sample.json';
+
 // Runs the tool's server code inside the browser, for GitHub Pages. See demo/build.js.
 const realFetch = window.fetch.bind(window);
 window.Buffer = { from: (text) => ({ toString: () => btoa(text) }) }; // only used for the Jenkins login header
@@ -8,17 +13,12 @@ window.Buffer = { from: (text) => ({ toString: () => btoa(text) }) }; // only us
 window.fetch = async (address, options = {}) => {
   const path = String(address);
   if (path.startsWith('/api/')) return (await app).handle(path, options);
-  if (/^https:\/\/\w+\.demo\.invalid\//.test(path)) return (await services).answer(path, options);
+  if (/^https:\/\/\w+\.demo\.invalid\//.test(path)) return answer(path, options);
   return realFetch(address, options);
 };
-const services = import('./services.js');
 const app = start();
 
 async function start() {
-  const { URLS, recording, describeLink, renderJenkinsLink } = await services;
-  const [{ createChain }, { createGithub }, { createJira }] = await Promise.all([
-    import('../server/chain.js'), import('../server/github.js'), import('../server/jira.js')]);
-  const sample = await (await realFetch(new URL('../config/config.sample.json', import.meta.url))).json();
   const config = {
     ...sample, chainPollMs: 1000, repo: { ...recording.repo }, outputLinkPattern: `${URLS.storage}/[^\\s"'<>]+`,
     github: { baseUrl: URLS.github, cacheMs: 0 }, jenkins: { ...sample.jenkins, baseUrl: URLS.jenkins }, jira: { ...sample.jira, baseUrl: URLS.jira },
@@ -26,7 +26,8 @@ async function start() {
   const shared = { config, env: {}, github: createGithub({ config, env: {} }), jira: createJira({ config, env: {} }) };
   const widgets = new Map();
   shared.chain = createChain({ config, github: shared.github, getActions: (id) => widgets.get(id)?.actions });
-  for (const id of config.widgets) widgets.set(id, (await import(`../widgets/${id}/server.js`)).default(shared));
+  const modules = await Promise.all(config.widgets.map((id) => import(`../../src/widgets/${id}/server.js`)));
+  config.widgets.forEach((id, index) => widgets.set(id, modules[index].default(shared)));
 
   document.addEventListener('click', (event) => {
     const href = event.target.closest?.('a')?.href ?? '';

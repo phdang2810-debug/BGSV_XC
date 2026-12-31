@@ -1,3 +1,4 @@
+import { repo, tickets } from './recording.json';
 // Simulated GitHub Actions, Jenkins and Jira for GitHub Pages. They answer the same API paths as the real ones.
 import { renderJenkins, simulateCopy } from '../mock/jenkins-page.js';
 
@@ -5,7 +6,8 @@ export const URLS = { github: 'https://github.demo.invalid', jenkins: 'https://j
 const QUEUE_MS = 2000;
 const RUN_MS = 6000;
 
-export const recording = await (await fetch(new URL('recording.json', import.meta.url))).json();
+// Named imports keep the recorded git runs out of the startup bundle.
+export const recording = { repo, tickets };
 
 const branches = [];
 export const hasBranch = (name) => branches.some((b) => b.name === name);

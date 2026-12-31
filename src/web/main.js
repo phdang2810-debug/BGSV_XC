@@ -109,8 +109,8 @@ async function mount(widget) {
   };
   setStatus('Ready');
 
-  import(`/widgets/${id}/client-help.js`).then((m) => window.setHelp(helpContent(m.default)), () => {});
-  import(`/widgets/${id}/client.js`).then((m) => m.default(window.content, api)).catch((err) => {
+  import(`../widgets/${id}/client-help.js`).then((m) => window.setHelp(helpContent(m.default)), () => {});
+  import(`../widgets/${id}/client.js`).then((m) => m.default(window.content, api)).catch((err) => {
     window.content.replaceChildren(h('p', { className: 'message bad' }, err.message));
     setStatus('Could not load', 'failure', err.message);
   });

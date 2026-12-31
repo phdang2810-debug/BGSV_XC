@@ -1,6 +1,6 @@
 // Takes the place of widgets/integration/flow.js on GitHub Pages: plays recorded git runs.
 import { PLACEHOLDERS, choiceKey, inputKey } from './keys.js';
-import { addBranch, hasBranch, recording } from './services.js';
+import { addBranch, hasBranch } from './services.js';
 
 const LINE_MS = 35;
 const ONLY_RECORDED = 'This demo cannot run git. It replays the sample tickets, so keep their base branch, F195 and PR/commit links as loaded.';
@@ -24,16 +24,24 @@ async function play({ log, signal }, lines) {
   signal.throwIfAborted();
 }
 
-const findRecorded = ({ input, log }) => {
+// Only a check or an integration needs the git replay. Retry after a transient failure.
+let runs;
+const findRecorded = async ({ input, log, signal }) => {
+  if (!runs) {
+    const res = await fetch(DEMO_RUNS_URL, { signal });
+    if (!res.ok) throw new Error('Could not load the demo runs. Refresh the page and try again.');
+    runs = await res.json();
+  }
+  signal.throwIfAborted();
   log('note', 'Demo: replaying a recorded run. Nothing is pushed to GitHub.');
-  const found = recording.runs[inputKey(input)];
+  const found = runs[inputKey(input)];
   if (!found) throw new Error(ONLY_RECORDED);
   return found;
 };
 
 export async function runIntegration(context) {
   const { input, ask } = context;
-  let node = findRecorded(context).run;
+  let node = (await findRecorded(context)).run;
   if (hasBranch(input.releaseBranch)) throw new Error(`Already on GitHub: branch ${input.releaseBranch}. Use another name or delete it on GitHub first.`);
   const names = { ...input };
   while (node.prompt) {
@@ -52,7 +60,7 @@ export async function runIntegration(context) {
 }
 
 export async function checkIntegration(context) {
-  const { check } = findRecorded(context);
+  const { check } = await findRecorded(context);
   const { lines, report } = createFill(context.input)(check);
   await play(context, lines);
   const exists = hasBranch(context.input.releaseBranch) ? [`branch ${context.input.releaseBranch} already exists on GitHub`] : [];

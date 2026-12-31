@@ -9,14 +9,15 @@ INT Team hiển thị lịch làm việc của nhóm. Machines quản lý việc
 
 ## Chạy thử trên máy
 
-Cần Git và Node.js từ 20.12 trở lên. Chạy tại thư mục gốc, không cần cài thêm thư viện cho bản thử nghiệm.
+Để xem demo và thử MPC4, bạn có thể mở thẳng GitHub Pages. Dùng localhost khi bạn muốn sửa mã, thử tích hợp Git trên kho mẫu hoặc làm việc khi đường truyền đến GitHub chậm. Dữ liệu trình duyệt trên GitHub Pages và localhost được lưu riêng.
+
+Cần Git và Node.js từ 20.12 trở lên. Chạy tại thư mục gốc, không cần cài thêm thư viện cho máy chủ thử nghiệm.
 
 ```sh
-npm test
-npm run dev
+node demo/dev.js
 ```
 
-Mở [localhost:3000](http://127.0.0.1:3000), chọn **MPC4** và nhập `TNR-101` để thử cả ba bước.
+Mở [localhost:3000](http://127.0.0.1:3000), chọn **MPC4 → BYD** và nhập `TNR-101` để thử cả ba bước.
 Dùng `TNR-102` để thử xử lý xung đột.
 
 ## Tìm mã nguồn
@@ -39,6 +40,16 @@ Dùng `TNR-102` để thử xử lý xung đột.
 - [Kế hoạch chuyển sang hệ thống nội bộ](docs/MIGRATION.md)
 
 Khi đẩy mã lên `main`, [quy trình Pages](.github/workflows/pages.yaml) chạy `demo/build.js` để xuất trang tĩnh.
+Trang chứa sẵn giao diện và mã xử lý. Dữ liệu mô phỏng Git chỉ tải khi bấm **Check** hoặc chạy tích hợp lần đầu. Để kiểm thử và đóng gói bản Pages trên máy, dùng npm để cài esbuild theo phiên bản đã khóa.
+
+```sh
+npm ci --ignore-scripts
+npm test
+node demo/build.js _site
+```
+
+Thư mục đầu ra phải chưa tồn tại. Dùng máy chủ HTTP tĩnh với thư mục gốc là `_site` để xem thử.
+
 Máy chủ thật dùng `npm start`. Đọc hướng dẫn trước khi kết nối dịch vụ thật vì ứng dụng chưa có chức năng đăng nhập.
 
 Kho này công khai. Giữ token trong `.env`, cấu hình riêng trong `config/config.local.json` và dữ liệu chạy trong `data/` trên máy.

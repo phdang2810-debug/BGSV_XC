@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { projects, storageKey, validSelection } from '../src/web/projects.js';
 
-test('Pages build keeps the public paths and excludes local tools and settings', (t) => {
+test('Pages serves one self-contained document and only publishes the version and lazy replay data alongside it', (t) => {
   const work = mkdtempSync(join(tmpdir(), 'bgsv-pages-'));
   t.after(() => rmSync(work, { recursive: true, force: true }));
   const site = join(work, 'BGSV_XC');
@@ -16,21 +17,24 @@ test('Pages build keeps the public paths and excludes local tools and settings',
 
   const html = readFileSync(join(site, 'index.html'), 'utf8');
   assert.equal(readFileSync(join(site, 'version.txt'), 'utf8'), 'v1');
-  for (const path of ['web/main.js', 'web/style.css', 'web/dashboard.css', 'web/mark.svg', 'demo/app.js', 'demo/demo.css']) {
-    assert.ok(html.includes(`"/BGSV_XC/v1/${path}"`), path);
+  assert.deepEqual(readdirSync(site).sort(), ['.nojekyll', 'index.html', 'v1', 'version.txt']);
+  assert.deepEqual(readdirSync(join(site, 'v1')), ['runs.json']);
+  assert.ok(html.includes('/BGSV_XC/version.txt') && html.includes('/BGSV_XC/v1/runs.json'));
+  const recording = JSON.parse(readFileSync(new URL('../demo/pages/recording.json', import.meta.url)));
+  assert.deepEqual(JSON.parse(readFileSync(join(site, 'v1/runs.json'))), recording.runs);
+
+  // No network imports, style sheets or blocking image requests on the critical path.
+  assert.ok(!/<script[^>]* src=|rel="stylesheet"|\bimport\s*\(|<img[^>]*src="(?!data:)/.test(html));
+  assert.ok(html.includes('data:image/svg+xml') && html.includes('.dashboard') && html.includes('.demo-label'));
+  assert.ok(gzipSync(html).length < 70 * 1024, 'Keep initial HTML below 70 KiB compressed');
+  const scripts = [...html.matchAll(/<script(?: type="module")?>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 3);
+  for (const [, source] of scripts) {
+    execFileSync(process.execPath, ['--input-type=module', '--check'], { input: source });
   }
-  const config = JSON.parse(readFileSync(join(site, 'v1/config/config.sample.json'), 'utf8'));
-  const imports = JSON.parse(html.match(/<script type="importmap">(.+?)<\/script>/)[1]).imports;
-  for (const path of Object.values(imports)) {
-    assert.ok(path.startsWith('/BGSV_XC/v1/') && existsSync(join(work, path)), path);
-  }
-  for (const path of ['web/main.js', 'web/style.css', 'web/dashboard.css', 'web/mark.svg', 'demo/app.js', 'demo/demo.css',
-    'web/project-picker.js', 'web/projects.js', 'web/pipeline.svg', 'web/radar.svg', 'demo/recording.json', 'mock/jenkins-page.js', 'server/chain.js',
-    ...config.widgets.flatMap(id => [`widgets/${id}/client.js`, `widgets/${id}/server.js`])]) {
-    assert.ok(existsSync(join(site, 'v1', path)), path);
-  }
-  for (const path of ['.env', 'config/config.local.json', 'demo/build.js', 'demo/record.js', 'tools', 'tests', 'data']) {
-    assert.ok(!existsSync(join(site, 'v1', path)), path);
+  const { widgets } = JSON.parse(readFileSync(new URL('../config/config.sample.json', import.meta.url)));
+  for (const id of widgets) {
+    for (const file of ['client', 'server', 'client-help']) assert.ok(html.includes(`widgets/${id}/${file}.js`), id);
   }
 });
 

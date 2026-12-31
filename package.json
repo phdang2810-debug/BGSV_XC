@@ -13,5 +13,8 @@
     "check": "node tools/setup/check.js",
     "try-copy": "node tools/setup/try-copy.js",
     "test": "node --test tests/app.test.js tests/integration.test.js tests/pipeline.test.js tests/pages.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }
