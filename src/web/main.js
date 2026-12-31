@@ -1,10 +1,11 @@
+import { createProjectPicker, withProject } from '/web/project-picker.js';
 import { createChainBar, selectAllSteps } from '/web/chain.js';
 import { h, labeled } from '/web/dom.js';
 import { icon } from '/web/icons.js';
 import { contactContent, guideContent, helpContent } from '/web/support.js';
 import { setUpThemeButton } from '/web/theme.js';
 import { createTicketInput, getTicket, onTicketChange } from '/web/ticket.js';
-import { createWindow, startRouter } from '/web/windows.js';
+import { createWindow, resumeShortcut, startRouter } from '/web/windows.js';
 
 async function request(path, options) {
   let res;
@@ -95,7 +96,7 @@ async function mount(widget) {
   };
   const api = {
     get: (path) => request(`/api/${id}/${path}`),
-    post: (path, body) => post(`/api/${id}/${path}`, body),
+    post: (path, body) => post(`/api/${id}/${path}`, page === 'mpc4' ? withProject(body) : body),
     hasWidget: (other) => enabled.has(other),
     // Targets for the automatic chain, or none when GitHub Actions is not enabled.
     getTargets: async () => (enabled.has('github-actions') ? request('/api/github-actions/targets') : []),
@@ -173,16 +174,19 @@ try {
       selectAllSteps();
       location.hash = 'integration';
     };
+    const tools = h('ul', { className: 'tools' }, ...await cards(onMpc4.filter((w) => !w.step)));
+    const run = h('button', { type: 'button', onclick: runAll }, 'Run all 3 steps');
+    const picker = createProjectPicker(createTicketInput(), (ready) => {
+      run.disabled = flow.inert = tools.inert = !ready;
+      if (ready && !mpc4.hidden) resumeShortcut();
+    });
     mpc4.append(
       h('div', { className: 'intro' },
         h('div', {}, h('a', { className: 'back', href: '#' }, icon('back'), 'Back to home'), h('h1', {}, 'MPC4'),
-          h('p', {}, 'Release pipeline · ', h('a', { href: '#help' }, 'View guide'))),
-        h('div', { className: 'current-ticket' }, labeled('Current ticket', createTicketInput()))),
-      h('div', { className: 'flow-head' },
-        h('p', {}, 'Run all steps in order or select a step to run it separately.'),
-        steps.length === 3 ? h('button', { type: 'button', onclick: runAll }, 'Run all 3 steps') : ''),
-      flow, bar,
-      h('ul', { className: 'tools' }, ...await cards(onMpc4.filter((w) => !w.step))));
+          h('p', {}, 'Release pipeline · ', h('a', { href: '#help' }, 'View guide')))),
+      picker.panel,
+      h('div', { className: 'flow-head' }, picker.notice, steps.length === 3 ? run : ''),
+      flow, bar, tools);
   }
 
   // ---------- home page

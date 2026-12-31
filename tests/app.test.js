@@ -100,3 +100,11 @@ test('dashboard styles and illustrations are available from the local server', a
     assert.equal(response.headers.get('content-type').split(';')[0], asset.endsWith('.svg') ? 'image/svg+xml' : 'text/css');
   }
 });
+
+test('a different MPC4 project cannot dispatch to the BYD server', async () => {
+  for (const step of ['integration/start', 'integration/check', 'github-actions/trigger', 'jenkins/trigger']) {
+    const result = await env.post(`/api/${step}`, { project: 'DFL', variant: 'pk2c' });
+    assert.equal(result.status, 400);
+    assert.match(result.data.error, /BYD only/);
+  }
+});

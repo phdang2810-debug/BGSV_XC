@@ -1,3 +1,4 @@
+import { validSelection } from '../web/projects.js';
 // The relative imports below resolve in the published directory assembled by demo/build.js.
 // Runs the tool's server code inside the browser, for GitHub Pages. See demo/build.js.
 const realFetch = window.fetch.bind(window);
@@ -53,8 +54,12 @@ async function start() {
       const route = routes[`${method} ${url.pathname}`] ?? widgets.get(id)?.routes[`${method} /${rest.join('/')}`];
       try {
         if (!route) throw Object.assign(new Error('Not found'), { status: 404 });
+        const input = body && JSON.parse(body);
+        if (method === 'POST' && widgets.get(id)?.page === 'mpc4' && !validSelection(input ?? {})) {
+          throw Object.assign(new Error('Select a valid project and variant.'), { status: 400 });
+        }
         // JSON text, like over the network, so the page never shares objects with the server code.
-        return new Response(JSON.stringify(await route({ query: url.searchParams, body: body && JSON.parse(body) }) ?? null));
+        return new Response(JSON.stringify(await route({ query: url.searchParams, body: input }) ?? null));
       } catch (err) {
         if (!err.status) console.error(err);
         return new Response(JSON.stringify({ error: err.status ? err.message : 'Demo error', field: err.field }), { status: err.status ?? 500 });

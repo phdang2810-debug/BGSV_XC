@@ -1,9 +1,10 @@
+import { projectKey } from '/web/project-picker.js';
 import { h } from '/web/dom.js';
 
 // One ticket shared by every widget: entering it in one place fills in the others.
 // It is kept for this tab only, like the integration form, so a new visit starts empty.
 for (const key of ['ticket', 'integrationForm']) localStorage.removeItem(key); // kept by older versions
-let current = sessionStorage.getItem('ticket') ?? '';
+let current = sessionStorage.getItem(projectKey('ticket')) ?? '';
 const changeListeners = [];
 const openListeners = [];
 
@@ -15,7 +16,7 @@ export function setTicket(value) {
   const ticket = value.trim().toUpperCase();
   const isNew = ticket !== current;
   current = ticket;
-  sessionStorage.setItem('ticket', ticket);
+  sessionStorage.setItem(projectKey('ticket'), ticket);
   if (isNew) refreshTicket();
 }
 

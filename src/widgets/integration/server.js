@@ -1,3 +1,4 @@
+import { projectName } from '../../web/projects.js';
 import { HttpError } from '../../server/errors.js';
 import { parseTicketKey } from '../../server/jira.js';
 import { parseResolution } from './conflicts.js';
@@ -31,6 +32,7 @@ export default function create({ config, github, jira, chain }) {
       current.lines.push({ type, text });
       file.write(type === 'command' ? `$ ${text}` : text);
     };
+    if (body.project) log('note', `MPC4 · ${projectName(body)}`);
     let prompts = 0;
     const ask = (prompt) => new Promise((resolve, reject) => {
       const close = () => Object.assign(current, { status: 'running', prompt: null, answer: null });

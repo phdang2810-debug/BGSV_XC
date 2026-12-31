@@ -1,3 +1,5 @@
+import { canOpen, markOpened, selection } from '/web/project-picker.js';
+import { projectName } from '/web/projects.js';
 import { h } from '/web/dom.js';
 import { icon } from '/web/icons.js';
 
@@ -14,6 +16,8 @@ export function createWindow(id, title, { narrow = false, page = null } = {}) {
   const close = h('button', { type: 'button', className: 'plain close', ariaLabel: `Close ${title}` }, '×');
   const back = h('button', { type: 'button', className: 'plain back' }, icon('back'), 'Back');
   const heading = h('h2', { id: `title-${id}` }, title);
+  const context = h('span', { className: 'window-project' });
+  if (page === 'mpc4') heading.append(context);
   const help = h('aside', { hidden: true, ariaLabel: `${title} help` });
   const content = h('div', { className: 'content' });
   const el = h('dialog', { id: `widget-${id}`, className: narrow ? 'narrow' : '' },
@@ -39,7 +43,7 @@ export function createWindow(id, title, { narrow = false, page = null } = {}) {
 
   document.body.append(el);
   const window = {
-    el, content, page, returnTo: '',
+    el, content, page, context, returnTo: '',
     setStatus(text, kind) {
       status.textContent = text;
       status.dataset.kind = kind;
@@ -62,8 +66,12 @@ function showPage(name) {
 
 function route() {
   const hash = location.hash.slice(1);
-  const next = windows.get(hash) ?? null;
-  if (!next) showPage(document.querySelector(`#page-${CSS.escape(hash)}`) ? hash : '');
+  const requested = windows.get(hash);
+  // Keep the requested hash until the picker is complete, including on direct links.
+  const waiting = requested?.page === 'mpc4' && !canOpen();
+  const next = waiting ? null : requested ?? null;
+  if (waiting) showPage('mpc4');
+  else if (!next) showPage(document.querySelector(`#page-${CSS.escape(hash)}`) ? hash : '');
   // Direct links use their default page. Dashboard shortcuts return to the dashboard.
   else if (next.page !== null && document.querySelector('#page-home').hidden) showPage(next.page);
   else showPage(currentPage);
@@ -76,8 +84,16 @@ function route() {
   const isSupport = (w) => w === windows.get('help') || w === windows.get('contact');
   const from = [...windows].find(([, w]) => w === previous)?.[0] ?? '';
   next.returnTo = isSupport(next) && previous && !isSupport(previous) ? from : currentPage;
+  if (next.page === 'mpc4') {
+    markOpened();
+    next.context.textContent = projectName(selection());
+  }
   next.el.showModal();
   next.el.dispatchEvent(new Event('window:show'));
+}
+
+export function resumeShortcut() {
+  if (windows.get(location.hash.slice(1))?.page === 'mpc4') route();
 }
 
 export function startRouter() {

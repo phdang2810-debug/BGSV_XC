@@ -52,6 +52,10 @@ async function handleApi(widgets, { config, chain }, req, url) {
   const key = `${req.method} /${rest.join('/')}`;
   if (!Object.hasOwn(routes, key)) throw new HttpError(404, 'Not found');
   const body = req.method === 'POST' ? await readJson(req) : undefined;
+  // Older API clients omit project and use this server's existing BYD setup.
+  if (body && widgets.get(id).page === 'mpc4' && ((body.project ?? 'BYD') !== 'BYD' || body.variant)) {
+    throw new HttpError(400, 'This server is configured for BYD only.');
+  }
   return routes[key]({ query: url.searchParams, body });
 }
 
