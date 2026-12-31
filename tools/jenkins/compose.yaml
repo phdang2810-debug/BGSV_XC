@@ -1,0 +1,20 @@
+# docker compose --env-file .env -f tools/jenkins/compose.yaml up -d --build
+services:
+  jenkins:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      JENKINS_USER: ${JENKINS_USER:?set it in .env}
+      JENKINS_PASSWORD: ${JENKINS_PASSWORD:?set it in .env}
+      JENKINS_TOKEN: ${JENKINS_TOKEN:?set it in .env}
+      # The address people open Jenkins at, used for the links it gives out.
+      JENKINS_PUBLIC_URL: ${JENKINS_PUBLIC_URL:-http://127.0.0.1:8080/}
+      # Lets the pipeline download release files of a private GitHub repo. Read access to Contents is enough.
+      OUTPUT_TOKEN: ${OUTPUT_TOKEN:-}
+    volumes:
+      - home:/var/jenkins_home
+      # Destination paths under /mnt/share end up in data/share on this computer.
+      - ../../data/share:/mnt/share
+volumes:
+  home:

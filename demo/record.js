@@ -1,18 +1,18 @@
 // Records real git runs of the sample tickets for the GitHub Pages demo, which cannot run git itself.
 //   GITHUB_TOKEN=... node demo/record.js <owner>/<repo>
-// Reads the real repo, but pushes only to a temporary local copy of it. Writes demo/recording.json.
+// Reads the real repo, but pushes only to a temporary local copy of it. Writes demo/pages/recording.json.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PULLS } from '../mock/sample-repo.js';
-import { createTickets } from '../mock/tickets.js';
-import { loadSampleConfig } from '../server/config.js';
-import { createGithub } from '../server/github.js';
-import { parseDescription } from '../widgets/integration/description.js';
-import { checkIntegration, runIntegration } from '../widgets/integration/flow.js';
-import { parseInput } from '../widgets/integration/input.js';
-import { PLACEHOLDERS, choiceKey, inputKey } from './keys.js';
+import { PULLS } from './mock/sample-repo.js';
+import { createTickets } from './mock/tickets.js';
+import { loadSampleConfig } from '../src/server/config.js';
+import { createGithub } from '../src/server/github.js';
+import { parseDescription } from '../src/widgets/integration/description.js';
+import { checkIntegration, runIntegration } from '../src/widgets/integration/flow.js';
+import { parseInput } from '../src/widgets/integration/input.js';
+import { PLACEHOLDERS, choiceKey, inputKey } from './pages/keys.js';
 
 const [repo] = process.argv.slice(2);
 if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('Usage: node demo/record.js <owner>/<repo>');
@@ -110,4 +110,4 @@ for (const { key, description } of tickets) {
   console.log(`${key}: check ${report.items.map((i) => i.status).join(', ') || 'has no links'}`);
 }
 rmSync(dataDir, { recursive: true, force: true });
-writeFileSync(new URL('recording.json', import.meta.url), `${hidePeople(JSON.stringify({ repo: { owner, name, webUrl }, tickets, runs }, null, 1))}\n`);
+writeFileSync(new URL('pages/recording.json', import.meta.url), `${hidePeople(JSON.stringify({ repo: { owner, name, webUrl }, tickets, runs }, null, 1))}\n`);

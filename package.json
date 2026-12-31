@@ -5,13 +5,13 @@
   "type": "module",
   "engines": { "node": ">=20.12" },
   "scripts": {
-    "dev": "node server/dev.js",
-    "start": "node server/index.js",
-    "setup": "node setup/local.js",
-    "mock-jenkins": "node mock/run-jenkins.js",
-    "jenkins": "docker compose --env-file .env -f jenkins/compose.yaml up -d --build",
-    "check": "node setup/check.js",
-    "try-copy": "node setup/try-copy.js",
-    "test": "node --test test/app.test.js test/integration.test.js test/pipeline.test.js"
+    "dev": "node demo/dev.js",
+    "start": "node src/server/index.js",
+    "setup": "node tools/setup/local.js",
+    "mock-jenkins": "node demo/mock/run-jenkins.js",
+    "jenkins": "docker compose --env-file .env -f tools/jenkins/compose.yaml up -d --build",
+    "check": "node tools/setup/check.js",
+    "try-copy": "node tools/setup/try-copy.js",
+    "test": "node --test tests/app.test.js tests/integration.test.js tests/pipeline.test.js tests/pages.test.js"
   }
 }

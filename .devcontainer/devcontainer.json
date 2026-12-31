@@ -1,4 +1,4 @@
-// A server in the browser: GitHub Codespaces runs the tool and a real Jenkins. See "On a server" in README.md.
+// A server in the browser: GitHub Codespaces runs the tool and a real Jenkins. See "On a server" in docs/GUIDE.md.
 {
   "name": "BGSV XC Integration with Jenkins",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
@@ -21,5 +21,5 @@
     "3000": { "label": "Tool", "onAutoForward": "openBrowser" },
     "8080": { "label": "Jenkins", "onAutoForward": "silent" }
   },
-  "postStartCommand": "node setup/codespace.js"
+  "postStartCommand": "node tools/setup/codespace.js"
 }

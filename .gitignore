@@ -3,3 +3,4 @@ data/
 config/config.local.json
 .env
 clip-out/
+/_site/

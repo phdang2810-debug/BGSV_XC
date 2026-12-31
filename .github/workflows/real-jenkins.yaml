@@ -4,7 +4,7 @@ name: Real Jenkins and Jira
 on:
   push:
     branches: [claude/nifty-cerf-slb6lw]
-    paths: [jenkins/**, setup/**, server/**, widgets/jenkins/**, .github/workflows/real-jenkins.yaml]
+    paths: [tools/jenkins/**, tools/setup/**, src/server/**, src/widgets/jenkins/**, .github/workflows/real-jenkins.yaml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,11 +23,11 @@ jobs:
       JIRA_USER: ${{ secrets.JIRA_USER }}
       JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node setup/codespace.js # without the secrets, only the two Jira checks fail
+      - run: node tools/setup/codespace.js # without the secrets, only the two Jira checks fail
       - run: npm run --silent try-copy
       - if: failure()
-        run: docker compose --env-file .env -f jenkins/compose.yaml logs --tail 100; cat data/tool.log
+        run: docker compose --env-file .env -f tools/jenkins/compose.yaml logs --tail 100; cat data/tool.log

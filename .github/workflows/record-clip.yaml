@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -36,10 +36,10 @@ jobs:
           FROM: ${{ inputs.from }}
         run: |
           git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
-          node setup/codespace.js
-          node clip/real.cjs clip-out
+          node tools/setup/codespace.js
+          node tools/clip/real.cjs clip-out
       - if: always()
-        run: node clip/compose.cjs clip-out clip/list.json clip-out/tool-radas-real.mp4
+        run: node tools/clip/compose.cjs clip-out tools/clip/list.json clip-out/tool-radas-real.mp4
       - if: always()
         uses: actions/upload-artifact@v4
         with:

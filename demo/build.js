@@ -11,9 +11,15 @@ const out = join(site, version);
 const base = `${sitePath}/${version}`;
 mkdirSync(out, { recursive: true });
 const root = fileURLToPath(new URL('../', import.meta.url));
-for (const path of ['web', 'widgets', 'demo', 'config/config.sample.json', 'mock/jenkins-page.js',
-  ...['chain', 'errors', 'github', 'jira', 'call-api', 'ticket-branches'].map((name) => `server/${name}.js`)]) {
-  cpSync(join(root, path), join(out, path), { recursive: true });
+// Keep public URLs independent of the source tree. Only ship browser assets.
+const copy = (source, target) => cpSync(join(root, source), join(out, target), { recursive: true });
+copy('src/web', 'web');
+copy('src/widgets', 'widgets');
+copy('demo/pages', 'demo');
+copy('demo/mock/jenkins-page.js', 'mock/jenkins-page.js');
+copy('config/config.sample.json', 'config/config.sample.json');
+for (const name of ['chain', 'errors', 'github', 'jira', 'call-api', 'ticket-branches']) {
+  copy(`src/server/${name}.js`, `server/${name}.js`);
 }
 
 // The site lives in a subfolder, so absolute paths need the base path.
