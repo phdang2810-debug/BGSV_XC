@@ -33,9 +33,9 @@ mock Jenkins build fail.
 
 ## The flow
 
-The home page has four blocks: **RADAR** (empty for now), **MPC4** (the chain below and the TnR tickets), **Machines** and
-**INT Team**. The button at the top switches between light and dark. Everything opens in its own window. The three steps form one chain, but each can be run on its own,
-so a failed step can be retried without starting over. The ticket is shared: entering it in one widget fills in the others.
+On **Overview**, choose **Open MPC4** for the full pipeline or open one of the three steps directly.
+**TnR Tickets** opens the ticket list. **Machines** shows current bookings, and **INT Team** opens the calendar.
+**RADAR** is reserved for a future release. The theme button switches between light and dark modes.
 
 "Continue automatically" starts the next step when the current one passes: 1 → 2, 1 → 2 → 3, or 2 → 3. It runs on the
 server, so the page can be closed. The chain ends when a step fails, when the branch gets newer commits before the copy,
@@ -72,11 +72,9 @@ could not find, and shows the ticket text for comparison.
 ### INT Team
 
 Shows who is on leave, working from home or in the office today, and a calendar of two weeks. Select your name once, then
-click a day in your own row or plan a longer period. Everyone counts as in the office unless a day says otherwise. The home
-page shows everyone with today's status, one seat per person: absences are coloured, so free seats
-stand out. It uses the last two words of a name ("Huu Dang"), or more when
-two people would look the same. The green dot means that person has the tool open. It is not
-connected to Teams or Outlook. For a team, the tool has to run in one shared place, so that everyone sees the same list.
+click a day in your own row or plan a longer period. Everyone counts as in the office unless a day says otherwise.
+The dashboard lists full names and today's office, WFH and leave counts. A green dot indicates a scheduled
+office day. The calendar is independent of Teams and Outlook. For shared updates, run the tool on a shared server.
 
 ### Git syntax for merged and unmerged changes
 

@@ -6,7 +6,7 @@ import { createGithub } from './github.js';
 import { createJira } from './jira.js';
 
 const root = new URL('../', import.meta.url);
-const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
+const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml' };
 
 export async function createApp(config, env) {
   // Shared by every widget, so they also share the GitHub cache.
@@ -81,7 +81,7 @@ async function sendStatic(widgets, req, res, path) {
   let file;
   if (path === '/') file = 'web/index.html';
   else if (widgets.has(widgetId)) file = path.slice(1);
-  else if (/^\/web\/[\w-]+\.(js|css)$/.test(path)) file = path.slice(1);
+  else if (/^\/web\/[\w-]+\.(js|css|svg)$/.test(path)) file = path.slice(1);
   else throw new HttpError(404, 'Not found');
 
   let content;

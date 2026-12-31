@@ -92,3 +92,11 @@ test('short Vietnamese names stay unique and sort by given name', () => {
   const shared = names.slice(0, 2).map(name => name + ' A B');
   assert.deepEqual([...shortNames(shared).values()], ['Dang A B', 'Thuy A B']);
 });
+
+test('dashboard styles and illustrations are available from the local server', async () => {
+  for (const asset of ['dashboard.css', 'mark.svg', 'pipeline.svg', 'radar.svg']) {
+    const response = await fetch(`${env.base}/web/${asset}`);
+    assert.equal(response.status, 200, asset);
+    assert.equal(response.headers.get('content-type').split(';')[0], asset.endsWith('.svg') ? 'image/svg+xml' : 'text/css');
+  }
+});

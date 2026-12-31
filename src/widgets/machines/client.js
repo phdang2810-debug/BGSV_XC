@@ -1,3 +1,4 @@
+import { icon } from '/web/icons.js';
 import { formatTime, h, labeled, poll } from '/web/dom.js';
 
 export default async function render(el, api) {
@@ -20,10 +21,14 @@ export default async function render(el, api) {
   };
 
   const show = (machines) => {
-    const used = machines.filter((m) => m.usedBy);
-    api.setTile(used.length ? h('div', { className: 'people' }, ...used.slice(0, 4).map((m) => h('span', { className: 'badge' }, `${m.name} · ${m.usedBy}`)),
-      used.length > 4 ? h('span', { className: 'badge' }, `+${used.length - 4} more`) : '') : undefined);
-    api.setStatus(`${machines.filter((m) => !m.usedBy).length} of ${machines.length} free`);
+    const free = machines.filter((m) => !m.usedBy).length;
+    const preview = h('ul', { className: 'machine-list' },
+      ...machines.slice(0, 3).map((m) => h('li', { title: m.usedBy ? `In use by ${m.usedBy}` : m.type },
+        icon('display'), h('strong', {}, m.name),
+        h('span', { className: m.usedBy ? 'availability busy' : 'availability free' }, m.usedBy || 'Free'))));
+    if (machines.length > 3) preview.append(h('li', {}, `+${machines.length - 3} more`));
+    api.setTile(machines.length ? preview : h('p', {}, 'Add a machine to start booking.'));
+    api.setStatus(`${free} of ${machines.length} free`);
     rows.replaceChildren(...machines.map((m) => {
     const buttons = m.usedBy
       ? [h('button', {

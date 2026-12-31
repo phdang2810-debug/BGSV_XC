@@ -1,4 +1,6 @@
-.demo-note { margin: 0; padding: 8px 24px; color: light-dark(#fff, #0d1b30); background: var(--wfh-solid); font-size: 14px; text-align: center; }
+.demo-label { display: inline-flex; gap: 6px; align-items: center; padding: 3px 9px; background: light-dark(#fff5df, #3e3021); color: light-dark(#885008, #ffd292); font-size: 12px; font-weight: 600; border-radius: 6px; }
+.demo-label::before { content: ""; width: 6px; height: 6px; background: #ee9e27; border-radius: 50%; }
+.demo-note { margin: 0 auto; padding: 0 22px 24px; color: var(--muted); font-size: 12px; text-align: center; }
 .demo-dialog { width: min(640px, calc(100vw - 32px)); padding: 24px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .demo-dialog pre { overflow-wrap: anywhere; white-space: pre-wrap; }
 .demo-dialog.wide { width: min(1000px, calc(100vw - 32px)); }

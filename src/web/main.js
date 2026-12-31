@@ -27,6 +27,7 @@ const post = (path, body) => request(path, {
 const home = document.querySelector('#page-home');
 const mpc4 = document.querySelector('#page-mpc4');
 setUpThemeButton(document.querySelector('#theme'));
+for (const name of ['help', 'contact']) document.querySelector(`.top a[href="#${name}"]`).prepend(icon(name));
 const enabled = new Set();
 // Latest status of every widget: id -> { title, text, kind, detail }.
 const statuses = new Map();
@@ -42,7 +43,8 @@ const showAttention = () => {
 function createCard({ id, title, description, step }) {
   const status = h('span', { className: 'card-status' });
   const card = h('a', { className: `card card-${id}`, href: `#${id}` },
-    h('span', { className: 'card-head' }, icon(id), h('strong', {}, title)), h('span', { className: 'card-text' }, description), status);
+    h('span', { className: 'card-head' }, h('span', { className: 'tile-icon' }, icon(id)), h('strong', {}, title), icon('diagonal')),
+    h('span', { className: 'card-text' }, description), status);
   const el = h('li', {}, step ? h('span', { className: 'marker', ariaHidden: 'true' }, String(step)) : '', card);
   return {
     el,
@@ -54,17 +56,23 @@ function createCard({ id, title, description, step }) {
   };
 }
 
-// A block on the home page. setTile(node) replaces the description with live content.
+// Home links use the same widgets as the dialogs, including their live data.
 function createTile({ id, title, description }) {
-  const status = h('span', { className: 'card-status' });
-  const body = h('div', { className: 'card-text' }, description);
-  const el = h('a', { className: `tile tile-${id}`, href: `#${id}` },
-    h('span', { className: 'tile-head' }, icon(id), h('strong', {}, title)), body, status);
+  const status = h('span', { className: 'tile-status' });
+  const body = h('div', { className: 'tile-body' }, description);
+  const head = h('div', { className: 'tile-head' },
+    h('span', { className: 'tile-icon' }, icon(id)), h('h2', {}, title), status, icon('diagonal'));
+  const el = h('a', { className: `tile tile-${id}`, href: `#${id}` }, head, body);
+  if (id === 'team') el.append(h('span', { className: 'schedule-link' }, icon('date'), 'View team calendar', icon('arrow')));
+  if (id === 'radar') {
+    body.replaceChildren(h('span', {}, 'Coming soon'), h('span', { className: 'suggest' }, 'Suggest a feature', icon('arrow')));
+  }
   return {
     el,
     setStatus(text, kind) {
-      status.textContent = text;
       el.dataset.kind = kind;
+      status.textContent = text;
+      status.hidden = !kind && (id === 'team' || id === 'radar' || text === 'Ready');
     },
     setTile: (node) => body.replaceChildren(node ?? description),
   };
@@ -108,22 +116,40 @@ async function mount(widget) {
   return card.el;
 }
 
-// Shows the three steps and their live status without opening the page.
+// Each shortcut opens a step without starting a run.
 function createMpc4Tile(steps) {
-  const items = steps.map(({ id, title, step }) => ({ id, el: h('li', {}, h('span', { className: 'marker' }, String(step)), h('span', {}, title)) }));
-  const status = h('span', { className: 'card-status' });
+  const items = steps.map(({ id, title, step }) => {
+    const label = h('span', { className: 'step-label' }, `Step 0${step}`);
+    const link = h('a', { href: `#${id}`, className: `shortcut shortcut-${id}` },
+      h('span', { className: 'tile-icon' }, icon(id)), h('span', {}, label, h('strong', {}, title)));
+    return { id, step, label, link };
+  });
+  const status = h('span', { className: 'pipeline-status', role: 'status' });
+  const tickets = h('a', { href: '#tnr-tickets', className: 'ticket-link-home' }, icon('tnr-tickets'), 'TnR Tickets');
   const update = () => {
-    for (const { id, el } of items) el.dataset.kind = statuses.get(id)?.kind ?? '';
+    for (const { id, link, label, step } of items) {
+      const state = statuses.get(id);
+      link.dataset.kind = state?.kind ?? '';
+      link.title = state?.text ?? '';
+      label.textContent = ({ active: 'Active', success: 'Passed', failure: 'Failed', attention: 'Review' })[state?.kind] ?? `Step 0${step}`;
+    }
     const waiting = steps.map(({ id }) => statuses.get(id)).find((s) => s?.kind === 'attention');
-    status.textContent = waiting?.text ?? (getTicket() ? `Current ticket: ${getTicket()}` : 'No ticket selected');
+    status.textContent = waiting?.text ?? getTicket();
+    status.hidden = !status.textContent;
   };
   statusListeners.push(update);
   onTicketChange(update);
   update();
-  return h('a', { className: 'tile tile-mpc4', href: '#mpc4' },
-    h('span', { className: 'tile-head' }, icon('mpc4'), h('strong', {}, 'MPC4')),
-    h('div', { className: 'card-text' }, 'Integrate, build and copy a release, from Jira ticket to destination folder.'),
-    h('ol', { className: 'mini-flow' }, ...items.map((i) => i.el)), status);
+  const hero = h('div', { className: 'pipeline-hero' },
+    h('div', { className: 'pipeline-caption' }, icon('layers'), 'Release pipeline', status),
+    h('h2', {}, 'MPC4'),
+    h('p', {}, 'Integrate code, build releases and copy outputs.'),
+    h('div', { className: 'pipeline-links' },
+      h('a', { href: '#mpc4', className: 'launch' }, 'Open MPC4', icon('arrow')),
+      enabled.has('tnr-tickets') ? tickets : ''));
+  const shortcuts = h('ol', { className: 'shortcuts' }, ...items.map(({ link }) =>
+    h('li', {}, link, icon('chevron'))));
+  return h('section', { className: 'pipeline' }, hero, ...(items.length ? [shortcuts] : []));
 }
 
 try {
@@ -150,22 +176,32 @@ try {
     mpc4.append(
       h('div', { className: 'intro' },
         h('div', {}, h('a', { className: 'back', href: '#' }, icon('back'), 'Back to home'), h('h1', {}, 'MPC4'),
-          h('p', {}, 'From Jira ticket to copied build. ', h('a', { href: '#help' }, 'New here? Read the guide'))),
+          h('p', {}, 'Release pipeline · ', h('a', { href: '#help' }, 'View guide'))),
         h('div', { className: 'current-ticket' }, labeled('Current ticket', createTicketInput()))),
       h('div', { className: 'flow-head' },
-        h('p', {}, 'Run the whole chain, or open any step on its own to run or retry only that one.'),
+        h('p', {}, 'Run all steps in order or select a step to run it separately.'),
         steps.length === 3 ? h('button', { type: 'button', onclick: runAll }, 'Run all 3 steps') : ''),
       flow, bar,
       h('ul', { className: 'tools' }, ...await cards(onMpc4.filter((w) => !w.step))));
   }
 
   // ---------- home page
-  const tiles = await cards(widgets.filter((w) => w.page !== 'mpc4'));
-  if (onMpc4.length) tiles.splice(Math.min(1, tiles.length), 0, createMpc4Tile(steps));
-  home.append(
-    h('div', { className: 'intro' }, h('div', {}, h('h1', {}, 'BGSV XC Integration'),
-      h('p', {}, new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })))),
-    h('div', { className: 'tiles' }, ...tiles));
+  const widgetsAtHome = widgets.filter((w) => w.page !== 'mpc4');
+  const tiles = await cards(widgetsAtHome);
+  const byId = new Map(widgetsAtHome.map((w, i) => [w.id, tiles[i]]));
+  const tools = tiles.filter((tile) => tile !== byId.get('team') && tile !== byId.get('radar'));
+  if (byId.has('radar')) tools.push(byId.get('radar'));
+  const dashboard = h('div', { className: 'dashboard' });
+  if (onMpc4.length) dashboard.append(createMpc4Tile(steps));
+  if (tools.length) dashboard.append(h('div', { className: 'resources' }, ...tools));
+  if (byId.has('team')) dashboard.append(byId.get('team'));
+  const date = h('time', { className: 'overview-date' });
+  const showDate = () => date.replaceChildren(icon('date'), new Date().toLocaleDateString('en-GB',
+    { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+  showDate();
+  document.addEventListener('visibilitychange', showDate);
+  setInterval(showDate, 60_000);
+  home.append(h('div', { className: 'overview' }, h('h1', {}, h('span', { className: 'sr-only' }, 'BGSV XC Integration '), 'Overview'), date), dashboard);
 
   createWindow('help', 'Help', { narrow: true }).content.append(guideContent(steps));
   const contactWindow = createWindow('contact', 'Contact', { narrow: true });

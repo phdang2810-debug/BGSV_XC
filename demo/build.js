@@ -41,7 +41,8 @@ const insert = (html, before, text) => {
 };
 let html = readFileSync(join(out, 'web/index.html'), 'utf8');
 html = insert(html, '</head>', `  <link rel="stylesheet" href="${base}/demo/demo.css">\n  <script type="importmap">${JSON.stringify({ imports })}</script>`);
-html = insert(html, '  <header class="top">', '  <p class="demo-note">Demo with simulated GitHub, Jenkins and Jira. Nothing is pushed or started, and changes stay in this browser.</p>');
+html = insert(html, '      <!-- environment -->', '      <span class="demo-label">Demo</span>');
+html = insert(html, '  </main>', '    <p class="demo-note">Demo mode · GitHub, Jenkins and Jira are simulated. Changes stay in this browser.</p>');
 html = insert(html, `  <script type="module" src="${base}/web/main.js">`, `  <script type="module" src="${base}/demo/app.js"></script>`);
 // Browsers may keep the page itself for 10 minutes. Ask for the current version, and load it when this one is older.
 html = insert(html, '  <link rel="stylesheet" href="' + `${base}/web/style.css">`, `  <script>

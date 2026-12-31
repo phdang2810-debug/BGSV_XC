@@ -8,8 +8,8 @@ const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : syste
 
 export function setUpThemeButton(button) {
   const show = () => {
-    button.replaceChildren(icon(isDark() ? 'sun' : 'moon'), isDark() ? 'Light' : 'Dark');
-    button.ariaLabel = `Switch to ${isDark() ? 'light' : 'dark'} mode`;
+    button.replaceChildren(icon(isDark() ? 'sun' : 'moon'));
+    button.title = button.ariaLabel = `Switch to ${isDark() ? 'light' : 'dark'} mode`;
   };
   button.onclick = () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';

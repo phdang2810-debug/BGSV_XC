@@ -15,7 +15,7 @@ test('Pages build keeps the public paths and excludes local tools and settings',
 
   const html = readFileSync(join(site, 'index.html'), 'utf8');
   assert.equal(readFileSync(join(site, 'version.txt'), 'utf8'), 'v1');
-  for (const path of ['web/main.js', 'web/style.css', 'demo/app.js', 'demo/demo.css']) {
+  for (const path of ['web/main.js', 'web/style.css', 'web/dashboard.css', 'web/mark.svg', 'demo/app.js', 'demo/demo.css']) {
     assert.ok(html.includes(`"/BGSV_XC/v1/${path}"`), path);
   }
   const config = JSON.parse(readFileSync(join(site, 'v1/config/config.sample.json'), 'utf8'));
@@ -23,8 +23,8 @@ test('Pages build keeps the public paths and excludes local tools and settings',
   for (const path of Object.values(imports)) {
     assert.ok(path.startsWith('/BGSV_XC/v1/') && existsSync(join(work, path)), path);
   }
-  for (const path of ['web/main.js', 'web/style.css', 'demo/app.js', 'demo/demo.css',
-    'demo/recording.json', 'mock/jenkins-page.js', 'server/chain.js',
+  for (const path of ['web/main.js', 'web/style.css', 'web/dashboard.css', 'web/mark.svg', 'demo/app.js', 'demo/demo.css',
+    'web/pipeline.svg', 'web/radar.svg', 'demo/recording.json', 'mock/jenkins-page.js', 'server/chain.js',
     ...config.widgets.flatMap(id => [`widgets/${id}/client.js`, `widgets/${id}/server.js`])]) {
     assert.ok(existsSync(join(site, 'v1', path)), path);
   }

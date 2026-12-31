@@ -64,7 +64,8 @@ function route() {
   const hash = location.hash.slice(1);
   const next = windows.get(hash) ?? null;
   if (!next) showPage(document.querySelector(`#page-${CSS.escape(hash)}`) ? hash : '');
-  else if (next.page !== null) showPage(next.page);
+  // Direct links use their default page. Dashboard shortcuts return to the dashboard.
+  else if (next.page !== null && document.querySelector('#page-home').hidden) showPage(next.page);
   else showPage(currentPage);
   if (next === current) return;
   const previous = current;

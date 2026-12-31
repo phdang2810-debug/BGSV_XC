@@ -1,5 +1,5 @@
 import { h, labeled, poll } from '/web/dom.js';
-import { compareNames, shortNames } from '/web/names.js';
+import { compareNames } from '/web/names.js';
 
 const ME = 'teamMember';
 const LABELS = { office: 'Office', wfh: 'WFH', leave: 'Leave' };
@@ -55,18 +55,37 @@ export default async function render(el, api) {
     }
     return last === day ? 'today only' : `until ${format(last, { weekday: 'short', day: 'numeric', month: 'short' })}`;
   };
+  // Use the live calendar data for the compact directory on the home page.
+  const showDirectory = (day) => {
+    const weekend = isWeekend(day);
+    const counts = { office: 0, wfh: 0, leave: 0 };
+    const members = team.map(member => {
+      const status = statusOn(member, day);
+      counts[status]++;
+      const initials = member.name.split(/\s+/).slice(-2).map(word => word[0]).join('').toUpperCase();
+      return h('li', {}, h('span', { className: 'avatar', ariaHidden: 'true' }, initials),
+        h('span', { className: 'member-name' }, member.name),
+        weekend ? '' : h('span', { className: `presence ${status}` }, LABELS[status]));
+    });
+    const summary = h('div', { className: 'team-counts' });
+    if (weekend) summary.textContent = 'Weekend';
+    else for (const [key, label] of [['office', 'In office'], ['wfh', 'WFH'], ['leave', 'On leave']]) {
+      summary.append(h('span', { className: key }, h('strong', {}, String(counts[key])), label));
+    }
+    api.setTile(h('div', { className: 'directory' }, summary,
+      members.length ? h('ul', { className: 'roster' }, ...members) : h('p', {}, 'Add a team member to get started.')));
+  };
   const showToday = (day) => {
+    showDirectory(day);
     const heading = h('h3', { className: 'today' }, format(day, { weekday: 'long', day: 'numeric', month: 'long' }));
     if (isWeekend(day)) {
       today.replaceChildren(heading, h('p', {}, 'It is the weekend.'));
       api.setStatus('Weekend');
-      api.setTile();
       return;
     }
     const away = team.filter((m) => statusOn(m, day) !== 'office').length;
     const headline = () => h('p', { className: 'headline' },
       ...(away ? [h('span', {}, String(away)), ' not in the office'] : ['Everyone is in the office']));
-    const short = shortNames(team.map((m) => m.name));
     // One seat per person, always in the same place, so an empty seat is found by position and colour.
     const seats = (nameOf, noteOf) => h('ul', { className: 'seats' }, ...team.map((m) => {
       const status = statusOn(m, day);
@@ -75,7 +94,6 @@ export default async function render(el, api) {
     }));
     today.replaceChildren(heading, headline(),
       seats((m) => m.name, (m, status) => (status === 'office' ? 'Office' : `${LABELS[status]}, ${until(m, day)}`)));
-    api.setTile(h('div', {}, headline(), seats((m) => short.get(m.name), (m, status) => (status === 'office' ? '' : LABELS[status]))));
     api.setStatus(away ? `${away} free ${away === 1 ? 'seat' : 'seats'} today` : 'No free seats today');
   };
 
