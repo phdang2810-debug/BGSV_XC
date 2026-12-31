@@ -35,7 +35,7 @@ const statusListeners = [];
 
 const showAttention = () => {
   const count = [...statuses.values()].filter((s) => s.kind === 'attention').length;
-  document.title = count ? 'Action needed · Tool Radas' : 'Tool Radas';
+  document.title = count ? 'Action needed · BGSV XC Integration' : 'BGSV XC Integration';
 };
 
 // A step or tool on the MPC4 page.

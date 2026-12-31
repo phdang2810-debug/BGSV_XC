@@ -1,6 +1,6 @@
 // A server in the browser: GitHub Codespaces runs the tool and a real Jenkins. See "On a server" in README.md.
 {
-  "name": "Tool Radas with Jenkins",
+  "name": "BGSV XC Integration with Jenkins",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
   "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
   "containerEnv": { "BSW_REPO": "dinhthithuthuyduphong-bot/sample-bsw" },

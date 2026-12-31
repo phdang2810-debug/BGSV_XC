@@ -61,7 +61,7 @@ export function contactContent({ name, email, chatUrl }, statuses) {
   };
   const write = h('button', { type: 'button' }, 'Write an email');
   write.onclick = () => {
-    const subject = `Tool Radas: help with ${getTicket() || 'the tool'}`;
+    const subject = `BGSV XC Integration: help with ${getTicket() || 'the tool'}`;
     location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.value)}`;
   };
 

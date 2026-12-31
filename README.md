@@ -1,4 +1,4 @@
-# Tool Radas (sample)
+# BGSV XC Integration (sample)
 
 An internal web page with widgets for the SW integration flow. This repo only holds fictional data:
 **never commit company code, names, URLs, tickets or tokens.**
@@ -124,7 +124,7 @@ To add a widget, create a folder `widgets/<id>/` and add `<id>` to `widgets` in 
 
 ## Demo on GitHub Pages
 
-https://dinhthithuthuyduphong-bot.github.io/Tool_Radas/
+https://phdang2810-debug.github.io/BGSV_XC/
 
 GitHub Pages only serves files, so it cannot run git or keep tokens. The demo runs the real pages and widgets in the browser
 with simulated GitHub Actions, Jenkins and Jira. Step 1 replays git runs that were recorded on the real sample repo, so it only

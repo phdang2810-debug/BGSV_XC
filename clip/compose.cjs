@@ -16,7 +16,7 @@ const FONT = 'font-family:Inter,system-ui,sans-serif';
 const ENCODE = ['-r', '25', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-threads', '1'];
 const ffmpeg = (...args) => run('ffmpeg', ['-y', '-loglevel', 'error', ...args], { maxBuffer: 1e8 });
 
-const SYSTEMS = [[/github\.com/, 'GitHub', '#24292f'], [/^Jira/, 'Jira (dữ liệu từ API)', '#0747a6'], [/:8080/, 'Jenkins', '#8a1c1c'], [/./, 'Tool Radas', '#0b5c4d']];
+const SYSTEMS = [[/github\.com/, 'GitHub', '#24292f'], [/^Jira/, 'Jira (dữ liệu từ API)', '#0747a6'], [/:8080/, 'Jenkins', '#8a1c1c'], [/./, 'BGSV XC Integration', '#0b5c4d']];
 const barHtml = (url, note) => {
   const [, name, colour] = SYSTEMS.find(([pattern]) => pattern.test(url));
   return `<div style="height:${BAR}px;box-sizing:border-box;padding:0 20px;display:flex;align-items:center;gap:16px;background:${colour};color:#fff;${FONT}">

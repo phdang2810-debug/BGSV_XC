@@ -310,6 +310,7 @@ pre.code { max-height: 320px; }
   .flow, .tools, .tiles, .team-head { grid-template-columns: 1fr; }
   .tile { min-height: 0; }
   .seats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .top { flex-wrap: wrap; gap: 10px 16px; }
   .top nav { gap: 14px; }
   .flow li { flex-direction: row; }
   .flow li:not(:last-child)::before { top: 34px; bottom: -20px; left: 16px; right: auto; width: 2px; height: auto; }

@@ -1,5 +1,5 @@
 // Builds the static demo for GitHub Pages: the real pages and widgets, with simulated systems.
-//   node demo/build.js <output folder> <base path, for example /Tool_Radas> <version, for example the commit>
+//   node demo/build.js <output folder> <base path, for example /BGSV_XC> <version, for example the commit>
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

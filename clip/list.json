@@ -1,5 +1,5 @@
 [
-  { "card": ["Tool Radas · MPC4", "Từ ticket đến file, kiểm chứng từng bước", "Mỗi bước bấm trong tool, rồi mở hệ thống bên kia để xem kết quả", "GitHub, Jenkins và dữ liệu Jira đều là thật, trên repo mẫu sample-bsw"], "seconds": 4.5 },
+  { "card": ["BGSV XC Integration · MPC4", "Từ ticket đến file, kiểm chứng từng bước", "Mỗi bước bấm trong tool, rồi mở hệ thống bên kia để xem kết quả", "GitHub, Jenkins và dữ liệu Jira đều là thật, trên repo mẫu sample-bsw"], "seconds": 4.5 },
   { "card": ["Bước 1", "Trigger Integration", "Tạo branch, cherry-pick, revert, sửa file, gắn tag và push"] },
   { "scene": "integration" },
   { "card": ["Bằng chứng sau bước 1", "Jira và GitHub", "Branch, tag, commit và các chỗ đã sửa"] },
