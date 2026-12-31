@@ -163,7 +163,7 @@ try {
   const tiles = await cards(widgets.filter((w) => w.page !== 'mpc4'));
   if (onMpc4.length) tiles.splice(Math.min(1, tiles.length), 0, createMpc4Tile(steps));
   home.append(
-    h('div', { className: 'intro' }, h('div', {}, h('h1', {}, 'INT workspace'),
+    h('div', { className: 'intro' }, h('div', {}, h('h1', {}, 'BGSV XC Integration'),
       h('p', {}, new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })))),
     h('div', { className: 'tiles' }, ...tiles));
 
