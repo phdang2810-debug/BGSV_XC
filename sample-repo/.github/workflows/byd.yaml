@@ -1,0 +1,16 @@
+name: BYD OTA
+on: workflow_dispatch
+permissions:
+  contents: write # to upload the output as a release file when Azure is not set up
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash byd/create_image.sh KmsOn
+      - name: Upload the output and print the link to the log
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash byd/publish_output.sh KmsOn

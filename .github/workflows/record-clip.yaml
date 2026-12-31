@@ -1,0 +1,50 @@
+# Records the three steps on the real GitHub, Jira data and a real Jenkins. This pushes a branch and a tag to sample-bsw.
+# Needs the secret BSW_TOKEN: a fine-grained token for sample-bsw with Contents and Actions (write) and Pull requests (read).
+name: Record clip
+on:
+  workflow_dispatch:
+    inputs:
+      branch: { description: New release branch, default: int/TNR-1-release }
+      from: { description: 'Start at: integration, evidence, actions or jenkins', default: integration }
+permissions:
+  contents: read
+concurrency:
+  group: real-systems
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q ffmpeg fonts-inter
+      - name: Start the tool and Jenkins, then record
+        env:
+          BSW_REPO: dinhthithuthuyduphong-bot/sample-bsw
+          GITHUB_TOKEN: ${{ secrets.BSW_TOKEN }}
+          JIRA_SITE: ${{ secrets.JIRA_SITE }}
+          JIRA_USER: ${{ secrets.JIRA_USER }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          BRANCH: ${{ inputs.branch }}
+          FROM: ${{ inputs.from }}
+        run: |
+          git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
+          node setup/codespace.js
+          node clip/real.cjs clip-out
+      - if: always()
+        run: node clip/compose.cjs clip-out clip/list.json clip-out/tool-radas-real.mp4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clip
+          path: clip-out
+          retention-days: 7
+      - if: failure()
+        run: tail -50 data/tool.log

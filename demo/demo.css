@@ -1,0 +1,5 @@
+.demo-note { margin: 0; padding: 8px 24px; color: light-dark(#fff, #0d1b30); background: var(--wfh-solid); font-size: 14px; text-align: center; }
+.demo-dialog { width: min(640px, calc(100vw - 32px)); padding: 24px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.demo-dialog pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+.demo-dialog.wide { width: min(1000px, calc(100vw - 32px)); }
+.demo-dialog iframe { display: block; width: 100%; height: min(680px, calc(100vh - 160px)); margin-bottom: 16px; border: 1px solid var(--line); border-radius: 8px; }

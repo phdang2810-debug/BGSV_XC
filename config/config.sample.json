@@ -1,0 +1,80 @@
+{
+  "host": "127.0.0.1",
+  "port": 3000,
+  "dataDir": "data",
+  "contact": { "name": "", "email": "", "chatUrl": "" },
+  "widgets": [
+    "radar",
+    "integration",
+    "github-actions",
+    "jenkins",
+    "tnr-tickets",
+    "machines",
+    "team"
+  ],
+  "repo": {
+    "owner": "sample-org",
+    "name": "sample-bsw",
+    "webUrl": "http://127.0.0.1:4001/sample-org/sample-bsw",
+    "cloneUrl": "data/mock/sample-bsw.git"
+  },
+  "targets": {
+    "KmsOn": "byd.yaml",
+    "KmsOff": "OTA.yaml"
+  },
+  "outputLinkPattern": "https?://(?:api\\.github\\.com/repos/[\\w.-]+/[\\w.-]+/releases/assets|[\\w-]+\\.blob\\.core\\.windows\\.net|127\\.0\\.0\\.1:\\d+/azure-blob)/[^\\s\"'<>]+",
+  "integration": {
+    "configDir": "byd",
+    "configPrefix": "sample_params.model_",
+    "tagField": "SAMPLE_TAG_NAME",
+    "tagLength": 18,
+    "f195Field": "SAMPLE_F195",
+    "pathScript": "create_image.sh",
+    "pathVariable": "BSW_PATH",
+    "gitUser": {
+      "name": "SW INT Tool",
+      "email": "sw-int@example.invalid"
+    }
+  },
+  "github": {
+    "baseUrl": "http://127.0.0.1:4001"
+  },
+  "jira": {
+    "baseUrl": "http://127.0.0.1:4003",
+    "searchPath": "/rest/api/2/search",
+    "jql": "project = TNR ORDER BY updated DESC"
+  },
+  "jenkins": {
+    "baseUrl": "http://127.0.0.1:4002",
+    "path": "sample-folder/copy-output",
+    "params": {
+      "source": "SOURCE_URL",
+      "destination": "DEST_PATH"
+    }
+  },
+  "team": {
+    "seed": [
+      "Nguyễn Thị Minh Anh", "Trần Quốc Gia Bảo", "Lê Hoàng Phương Linh", "Phạm Ngọc Minh Anh",
+      "Võ Trần Đăng Khoa", "Đặng Nguyễn Hải Yến", "Huỳnh Lê Thanh Tùng"
+    ]
+  },
+  "machines": {
+    "seed": [
+      {
+        "name": "build-01",
+        "address": "192.0.2.11",
+        "type": "Build"
+      },
+      {
+        "name": "test-01",
+        "address": "192.0.2.21",
+        "type": "Test"
+      },
+      {
+        "name": "test-02",
+        "address": "192.0.2.22",
+        "type": "Test"
+      }
+    ]
+  }
+}

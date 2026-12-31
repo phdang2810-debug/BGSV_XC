@@ -1,0 +1,33 @@
+# Starts the tool with a real Jenkins, as a codespace does, and lets its pipeline copy a real file.
+# With the repository secrets JIRA_SITE, JIRA_USER and JIRA_TOKEN it also creates the sample tickets and checks the real Jira.
+name: Real Jenkins and Jira
+on:
+  push:
+    branches: [claude/nifty-cerf-slb6lw]
+    paths: [jenkins/**, setup/**, server/**, widgets/jenkins/**, .github/workflows/real-jenkins.yaml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: real-systems # two runs at once could create the same tickets twice
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BSW_REPO: dinhthithuthuyduphong-bot/sample-bsw
+      GITHUB_TOKEN: ${{ github.token }}
+      JENKINS_URL: ${{ vars.JENKINS_URL }} # a Jenkins that is always on, otherwise a temporary one is started here
+      JENKINS_PASSWORD: ${{ secrets.JENKINS_PASSWORD }}
+      JIRA_SITE: ${{ secrets.JIRA_SITE }}
+      JIRA_USER: ${{ secrets.JIRA_USER }}
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node setup/codespace.js # without the secrets, only the two Jira checks fail
+      - run: npm run --silent try-copy
+      - if: failure()
+        run: docker compose --env-file .env -f jenkins/compose.yaml logs --tail 100; cat data/tool.log

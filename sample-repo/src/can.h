@@ -1,0 +1,1 @@
+#define CAN_TIMEOUT_MS 100
