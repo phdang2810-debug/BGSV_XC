@@ -9,16 +9,16 @@
    "summary": "SW Integration S6HC SAMPLE_BSW_1.0.0",
    "status": "Open",
    "priority": "High",
-   "assignee": "Alex",
-   "description": "*Pls integrate the SAMPLE_BSW_1.0.0 CSW pkg*, and put it into Artifactory\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.0.0|\n\n* _update the Data in F195_\n\n| |*S6HC*|\n|*F195*|*0x66,0x77,0x88*\\\\ 102 119 136|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.0.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Alex|Diagnostics|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/3|Blake|OTA retry|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/1|Casey|CAN timeout|\n\n*SW INT:*\n\n# KMSOn + OTA",
+   "assignee": "Phung Huu Dang",
+   "description": "*Pls integrate the SAMPLE_BSW_1.0.0 CSW pkg*, and put it into Artifactory\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.0.0|\n\n* _update the Data in F195_\n\n| |*S6HC*|\n|*F195*|*0x66,0x77,0x88*\\\\ 102 119 136|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.0.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Phung Huu Dang|Diagnostics|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/3|Dinh Thi Thu Thuy|OTA retry|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/1|Phan Thanh An|CAN timeout|\n\n*SW INT:*\n\n# KMSOn + OTA",
    "key": "TNR-101"
   },
   {
    "summary": "SW Integration with a cherry-pick conflict",
    "status": "Open",
    "priority": "High",
-   "assignee": "Blake",
-   "description": "*Pls integrate the SAMPLE_BSW_1.0.1 CSW pkg*, and put it into Artifactory\n\nSample ticket for conflict handling: \"Change VOLTAGE_LIMIT\" changes the same line as the base branch.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.0.1|\n\n* _update the Data in F195_\n\n| |*S7EV*|\n|*F195*|*0x44,0x55,0x66*\\\\ 68 85 102|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.0.1|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/4|Blake|Voltage limit|\n\n*SW INT:*\n\n# KMSOff + OTA",
+   "assignee": "Dinh Thi Thu Thuy",
+   "description": "*Pls integrate the SAMPLE_BSW_1.0.1 CSW pkg*, and put it into Artifactory\n\nSample ticket for conflict handling: \"Change VOLTAGE_LIMIT\" changes the same line as the base branch.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.0.1|\n\n* _update the Data in F195_\n\n| |*S7EV*|\n|*F195*|*0x44,0x55,0x66*\\\\ 68 85 102|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.0.1|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/4|Dinh Thi Thu Thuy|Voltage limit|\n\n*SW INT:*\n\n# KMSOff + OTA",
    "key": "TNR-102"
   },
   {
@@ -33,7 +33,7 @@
    "summary": "SW Integration, free-form ticket",
    "status": "Open",
    "priority": "Medium",
-   "assignee": "Casey",
+   "assignee": "Phan Thanh An",
    "description": "Hi team, please prepare a new build for s7ev.\n\n* The tag name is *SAMPLE_BSW_1.2.0*, base branch = {{release/2026.12}}\n* F195 of s7ev changes to 77 88 99\n* Please cherry pick [PR diagnostic|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2] and https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/5, then revert https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/1.\n\nFor reference only: https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/4",
    "key": "TNR-104"
   },
@@ -41,32 +41,32 @@
    "summary": "SW Integration with a missing related PR",
    "status": "Open",
    "priority": "High",
-   "assignee": "Blake",
-   "description": "*Pls integrate the SAMPLE_BSW_1.3.0 CSW pkg*, and put it into Artifactory\n\nSample ticket for the Check button: \"Tune timer\" builds on \"Raise timer period\", which this ticket does not mention.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.3.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.3.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Alex|Diagnostics|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/8|Blake|Timer tuning|\n\n*SW INT:*\n\n# KMSOn + OTA",
+   "assignee": "Dinh Thi Thu Thuy",
+   "description": "*Pls integrate the SAMPLE_BSW_1.3.0 CSW pkg*, and put it into Artifactory\n\nSample ticket for the Check button: \"Tune timer\" builds on \"Raise timer period\", which this ticket does not mention.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.3.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.3.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Phung Huu Dang|Diagnostics|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/8|Dinh Thi Thu Thuy|Timer tuning|\n\n*SW INT:*\n\n# KMSOn + OTA",
    "key": "TNR-105"
   },
   {
    "summary": "SW Integration with merged and unmerged PRs",
    "status": "Open",
    "priority": "High",
-   "assignee": "Alex",
-   "description": "*Pls integrate the SAMPLE_BSW_1.4.0 CSW pkg*, and put it into Artifactory\n\nEvery git syntax in one run. The change points say how each PR was merged.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.4.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.4.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Alex|Merge commit|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/3|Blake|Squash|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/5|Casey|Rebase|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/6|Alex|Not merged|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/1|Blake|Merged|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/9|Casey|Not merged|\n\n*SW INT:*\n\n# KMSOn + OTA",
+   "assignee": "Phung Huu Dang",
+   "description": "*Pls integrate the SAMPLE_BSW_1.4.0 CSW pkg*, and put it into Artifactory\n\nEvery git syntax in one run. The change points say how each PR was merged.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.4.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.4.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Phung Huu Dang|Merge commit|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/3|Dinh Thi Thu Thuy|Squash|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/5|Phan Thanh An|Rebase|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/6|Phung Huu Dang|Not merged|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/1|Dinh Thi Thu Thuy|Merged|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/9|Phan Thanh An|Not merged|\n\n*SW INT:*\n\n# KMSOn + OTA",
    "key": "TNR-106"
   },
   {
    "summary": "SW Integration with merged and unmerged commits",
    "status": "Open",
    "priority": "Medium",
-   "assignee": "Casey",
-   "description": "*Pls integrate the SAMPLE_BSW_1.5.0 CSW pkg*, and put it into Artifactory\n\nLinks to commits instead of PRs.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.5.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.5.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/commit/67fde4d8d93a7011ae36c0adb5abe3f835983266|Alex|Merged|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/commit/00734b6ee25e8c88eb56691de5595f4b503074df|Blake|Not merged|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/commit/43893b6fd5cd47a17a3df6928ed2160a0b1456e6|Casey|Merged|\n\n*SW INT:*\n\n# KMSOn + OTA",
+   "assignee": "Phan Thanh An",
+   "description": "*Pls integrate the SAMPLE_BSW_1.5.0 CSW pkg*, and put it into Artifactory\n\nLinks to commits instead of PRs.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.5.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.5.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/commit/67fde4d8d93a7011ae36c0adb5abe3f835983266|Phung Huu Dang|Merged|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/commit/00734b6ee25e8c88eb56691de5595f4b503074df|Dinh Thi Thu Thuy|Not merged|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/commit/43893b6fd5cd47a17a3df6928ed2160a0b1456e6|Phan Thanh An|Merged|\n\n*SW INT:*\n\n# KMSOn + OTA",
    "key": "TNR-107"
   },
   {
    "summary": "SW Integration with PRs from several branches",
    "status": "Open",
    "priority": "High",
-   "assignee": "Alex",
-   "description": "*Pls integrate the SAMPLE_BSW_1.6.0 CSW pkg*, and put it into Artifactory\n\nAll PRs are in the same repo, but for different branches.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.6.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.6.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Alex|Merged into main|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/10|Blake|Merged into develop|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/12|Casey|For develop, not merged|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/11|Alex|Merged into release/2026.11, cherry-picked onto the base branch|\n\n*SW INT:*\n\n# KMSOn + OTA",
+   "assignee": "Phung Huu Dang",
+   "description": "*Pls integrate the SAMPLE_BSW_1.6.0 CSW pkg*, and put it into Artifactory\n\nAll PRs are in the same repo, but for different branches.\n\n||Input||Content||\n|*Internal SW version*|SAMPLE_BSW_1.6.0|\n\n|Component|Branch|Last commit|Tag|\n|BSW|release/2026.12|latest commit|SAMPLE_BSW_1.6.0|\n\ncherrypick following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/2|Phung Huu Dang|Merged into main|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/10|Dinh Thi Thu Thuy|Merged into develop|\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/12|Phan Thanh An|For develop, not merged|\n\nrevert following PR\n\n||PR||Resp||Change point||\n|https://github.com/dinhthithuthuyduphong-bot/sample-bsw/pull/11|Phung Huu Dang|Merged into release/2026.11, cherry-picked onto the base branch|\n\n*SW INT:*\n\n# KMSOn + OTA",
    "key": "TNR-108"
   }
  ],

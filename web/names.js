@@ -4,7 +4,7 @@
 const sortKey = (name) => name.split(' ').reverse().join(' ');
 export const compareNames = (a, b) => sortKey(a).localeCompare(sortKey(b), 'vi');
 
-// "Nguyễn Thị Minh Anh" -> "Minh Anh". Adds words from the front while two people would look the same.
+// "Phung Huu Dang" -> "Huu Dang". Adds words from the front while two people would look the same.
 export function shortNames(names) {
   const short = (name, count) => name.split(' ').slice(-count).join(' ');
   return new Map(names.map((name) => {

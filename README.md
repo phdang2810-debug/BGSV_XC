@@ -74,7 +74,7 @@ could not find, and shows the ticket text for comparison.
 Shows who is on leave, working from home or in the office today, and a calendar of two weeks. Select your name once, then
 click a day in your own row or plan a longer period. Everyone counts as in the office unless a day says otherwise. The home
 page shows everyone with today's status, one seat per person: absences are coloured, so free seats
-stand out. It uses the last two words of a name ("Minh Anh"), or more when
+stand out. It uses the last two words of a name ("Huu Dang"), or more when
 two people would look the same. The green dot means that person has the tool open. It is not
 connected to Teams or Outlook. For a team, the tool has to run in one shared place, so that everyone sees the same list.
 

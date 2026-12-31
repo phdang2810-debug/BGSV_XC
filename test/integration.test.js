@@ -17,7 +17,7 @@ after(() => env.stop());
 const branches = () => env.git('for-each-ref', '--format=%(refname:lstrip=2)', 'refs/heads', 'refs/tags').split('\n');
 
 const FILE = 'src/voltage.h';
-const choose = (choice, text) => ({ user: 'An', files: { [FILE]: { blocks: [{ choice, text }] } } });
+const choose = (choice, text) => ({ user: 'Phan Thanh An', files: { [FILE]: { blocks: [{ choice, text }] } } });
 
 test('conflict: shows both versions, cancelling pushes nothing', async () => {
   const run = await env.integrate('TNR-102');
@@ -37,7 +37,7 @@ test('conflict: shows both versions, cancelling pushes nothing', async () => {
 test('conflict: every block must be resolved, and pushing needs confirmation', async () => {
   const { prompt } = await env.integrate('TNR-102');
   const promptId = prompt.id;
-  await assert.rejects(env.answer('resolve', { promptId, user: 'An', files: {} }), /Block 1 of .* is not resolved/);
+  await assert.rejects(env.answer('resolve', { promptId, user: 'Phan Thanh An', files: {} }), /Block 1 of .* is not resolved/);
   await assert.rejects(env.answer('resolve', { promptId, ...choose('ours'), user: ' ' }), /your name/);
   await assert.rejects(env.answer('resolve', { promptId, ...choose('custom', '<<<<<<< x\n') }), /conflict markers/);
   await assert.rejects(env.answer('resolve', { promptId: 99, ...choose('ours') }), /already handled/);
@@ -48,16 +48,16 @@ test('conflict: every block must be resolved, and pushing needs confirmation', a
   assert.match(review.prompt.items[0].result, /\+#define VOLTAGE_LIMIT 13/);
   assert.ok(!branches().includes('int/TNR-102'));
 
-  const run = await env.answer('confirm', { promptId: review.prompt.id, user: 'An' });
+  const run = await env.answer('confirm', { promptId: review.prompt.id, user: 'Phan Thanh An' });
   assert.equal(run.status, 'success', JSON.stringify(run.lines, null, 1));
   assert.equal(env.git('show', `int/TNR-102:${FILE}`), '#define VOLTAGE_LIMIT 13 // agreed ±1');
   assert.match(env.git('show', 'int/TNR-102:byd/config/sample_params.model_s7ev.value.json'), /"SAMPLE_F195": \[68, 85, 102\]/);
-  assert.match(env.git('log', '-1', '--format=%B', 'int/TNR-102~1'), /Conflict-resolved-by: An\nConflict-files: src\/voltage\.h/);
+  assert.match(env.git('log', '-1', '--format=%B', 'int/TNR-102~1'), /Conflict-resolved-by: Phan Thanh An\nConflict-files: src\/voltage\.h/);
 
   const [log] = await env.get('/api/integration/logs');
   assert.deepEqual([log.ticket, log.kind, log.status], ['TNR-102', 'run', 'success']);
   assert.match((await env.get(`/api/integration/log?name=${log.name}`)).text, /\$ git push/);
-  assert.equal((await env.post('/api/integration/confirm', { promptId: review.prompt.id, user: 'An' })).status, 409);
+  assert.equal((await env.post('/api/integration/confirm', { promptId: review.prompt.id, user: 'Phan Thanh An' })).status, 409);
   const bad = await fetch(`${env.base}/api/integration/log?name=..%2Fmachines.json`);
   assert.equal(bad.status, 404);
 });
@@ -127,7 +127,7 @@ test('writing resolutions: several blocks, CRLF, non-UTF-8 files, file deleted o
     assert.deepEqual(find('gone.h'), { path: 'gone.h', blocks: null, ours: false, theirs: true });
 
     const conflict = { files };
-    const answer = (sjis) => ({ user: 'An', files: {
+    const answer = (sjis) => ({ user: 'Phan Thanh An', files: {
       'crlf.h': { blocks: [{ choice: 'custom', text: 'é\nmới' }, { choice: 'both' }] },
       'sjis.h': { blocks: [sjis] }, 'gone.h': { side: 'ours' },
     } });
