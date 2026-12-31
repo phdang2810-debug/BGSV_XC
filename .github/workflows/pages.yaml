@@ -2,7 +2,7 @@
 name: Pages demo
 on:
   push:
-    branches: [claude/nifty-cerf-slb6lw]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,13 +17,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: node demo/build.js _site "/${GITHUB_REPOSITORY#*/}" "$GITHUB_SHA"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
           name: github-pages-${{ github.run_attempt }} # a re-run needs its own name
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
